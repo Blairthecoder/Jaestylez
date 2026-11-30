@@ -31,6 +31,9 @@ const routes = [
   '/contact',
   '/book',
   '/booking-confirmed',
+  '/retwist-calculator',
+  '/loc-quiz',
+  '/new-clients',
 ];
 
 // One static page per bookable service, straight from Wix Bookings.
@@ -171,7 +174,7 @@ if (failures.length > 0) {
   process.exit(1);
 }
 
-const hidden = new Set(['/booking-confirmed', '/service-details', '/blog-details', '/product-details']);
+const hidden = new Set(['/booking-confirmed', '/service-details', '/blog-details', '/product-details', '/new-clients']);
 const urls = routes.filter((r) => !hidden.has(r));
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

@@ -2,6 +2,7 @@ import { SiteHeader } from '@/app/components/site-header';
 import { SiteFooter } from '@/app/components/site-footer';
 import { PageEffects } from '@/app/components/page-effects';
 import { CartBar } from '@/app/components/cart-bar';
+import { MobileBookBar } from '@/app/components/mobile-book-bar';
 import { ServicesSeed } from '@/app/components/services-seed';
 import { getServices } from '@/app/lib/wix-server';
 
@@ -25,6 +26,7 @@ export async function SiteShell({
       </div>
       <PageEffects />
       <CartBar />
+      <MobileBookBar />
     </ServicesSeed>
   );
 }

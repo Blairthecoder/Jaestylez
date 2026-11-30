@@ -132,14 +132,7 @@ export default async function Page({
                 <Meta post={post} />
                 <h1 className="h2">{post.title}</h1>
                 {seo && (
-                  <div
-                    className="quick-answer mb-30"
-                    style={{
-                      borderLeft: '4px solid currentColor',
-                      padding: '16px 20px',
-                      background: 'rgba(0,0,0,0.04)',
-                    }}
-                  >
+                  <div className="quick-answer mb-30">
                     <p className="mb-10">
                       <strong>Short answer:</strong> {seo.answer}
                     </p>

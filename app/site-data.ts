@@ -31,7 +31,17 @@ export const site = {
   googleReviewsUrl: 'https://share.google/tyXGOFilenpVDbY6m',
   googleBusinessUrl: 'https://share.google/SqWrCi9CJWcv7iZEE',
   googleKgmid: '/g/11nr5b9br9',
+  /** Where every "Book" button goes. */
+  bookHref: '/services#book',
+  /** Short link for review requests (texts, cards, QR codes). Redirects to googleReviewsUrl via netlify.toml. */
+  reviewShortPath: '/review',
 };
+
+/**
+ * First-visit offer shown on /new-clients. Leave null until Jae confirms one; the page then shows no offer.
+ * Example: { headline: '$10 off your first retwist', terms: 'New clients only. Mention it when you book.' }
+ */
+export const newClientOffer: { headline: string; terms: string } | null = null;
 
 export type NavItem = { label: string; href?: string; children?: NavItem[] };
 
@@ -55,7 +65,15 @@ export const nav: NavItem[] = [
     children: [{ label: 'All Services', href: '/services' }, { label: 'Pricing', href: '/pricing' }, ...styleLinks],
   },
   { label: 'Book Online', href: '/services#book' },
-  { label: 'Monday Appointments', href: '/monday-appointments' },
+  {
+    label: 'Loc Tools',
+    children: [
+      { label: 'New Clients Start Here', href: '/new-clients' },
+      { label: 'Which Loc Method Is Right for You?', href: '/loc-quiz' },
+      { label: 'Retwist Schedule Calculator', href: '/retwist-calculator' },
+      { label: 'Monday Appointments', href: '/monday-appointments' },
+    ],
+  },
   {
     label: 'Shop',
     children: [
