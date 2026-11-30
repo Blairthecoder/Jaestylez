@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { localBusinessSchema } from '@/app/lib/schema';
+import { Analytics } from '@/app/components/analytics';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://iamjaestylez.com';
 
@@ -44,6 +45,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema(siteUrl)) }} />
         {children}
+        <Analytics />
       </body>
     </html>
   );

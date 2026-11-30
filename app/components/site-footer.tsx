@@ -48,6 +48,21 @@ export function SiteFooter({ className = '' }: { className?: string }) {
                   </li>
                 ))}
               </ul>
+              <h5 className="footer-title mt-30">loc tools</h5>
+              <ul>
+                <li>
+                  <a href="/new-clients">New Clients</a>
+                </li>
+                <li>
+                  <a href="/loc-quiz">Loc Quiz</a>
+                </li>
+                <li>
+                  <a href="/retwist-calculator">Retwist Calculator</a>
+                </li>
+                <li>
+                  <a href="/pricing">Prices</a>
+                </li>
+              </ul>
               <h5 className="footer-title mt-30">areas we serve</h5>
               <ul>
                 {areas.map((a) => (

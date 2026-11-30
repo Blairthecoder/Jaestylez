@@ -5,6 +5,7 @@
 [build.environment]
   NODE_VERSION = "22.13.0"
   NEXT_PUBLIC_SITE_URL = "https://iamjaestylez.com"
+  # GA4: set NEXT_PUBLIC_GA_ID (G-XXXXXXX) in Netlify > Site configuration > Environment variables, then redeploy.
 
 [[headers]]
   for = "/_next/static/*"
@@ -88,3 +89,16 @@
   from = "/let-s-connect"
   to = "/contact/"
   status = 301
+
+# Short link for review requests (texts, receipts, QR card at the station). Change the target in one place.
+[[redirects]]
+  from = "/review"
+  to = "https://share.google/tyXGOFilenpVDbY6m"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/review/"
+  to = "https://share.google/tyXGOFilenpVDbY6m"
+  status = 302
+  force = true

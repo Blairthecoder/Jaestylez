@@ -58,6 +58,31 @@ export default function Page() {
                       <br /> <span>{site.hoursSummary}</span>
                     </div>
                   </div>
+                  <div className="contact-info-item">
+                    <div className="icon">
+                      <i className="fal fa-clock"></i>
+                    </div>
+                    <div className="content">
+                      <h3>Hours</h3>
+                      <ul className="footer-hours list-unstyled mb-0">
+                        {site.hours.map((h) => (
+                          <li key={h.day}>
+                            <span>{h.day}:</span> <span>{h.time}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                  <div className="contact-info-item">
+                    <div className="icon">
+                      <i className="fal fa-calendar-check"></i>
+                    </div>
+                    <div className="content">
+                      <h3>Fastest way to book</h3>
+                      <a href={site.bookHref}>Book online</a> for live availability, or{' '}
+                      <a href="/new-clients">start here if you are new</a>.
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>

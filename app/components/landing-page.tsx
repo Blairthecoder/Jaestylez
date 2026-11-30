@@ -8,6 +8,9 @@ import { photoMd } from '@/app/content/photos';
 import { allReviews, reviewsFor } from '@/app/content/reviews';
 import { site, styleLinks } from '@/app/site-data';
 import { breadcrumbSchema, faqSchema, pageMeta } from '@/app/lib/seo';
+import { LANDING_PRICE_GROUP, priceGroups, rangeLabel } from '@/app/lib/price-guide';
+import { getServices } from '@/app/lib/wix-server';
+import { PriceGuideTable } from '@/app/components/price-guide';
 import landing from '@/app/content/landing-pages.json';
 
 type Block =
@@ -171,8 +174,10 @@ function buildGlance(blocks: Block[]) {
   return rows;
 }
 
-export function LandingPage({ slug, crumb = 'Services' }: { slug: string; crumb?: string }) {
+export async function LandingPage({ slug, crumb = 'Services' }: { slug: string; crumb?: string }) {
   const page = pages[slug];
+  const priceKeys = LANDING_PRICE_GROUP[slug] ?? [];
+  const prices = priceKeys.length ? priceGroups(await getServices()).filter((g) => priceKeys.includes(g.key)) : [];
   const meta = landingMeta[slug];
   const blocks = page.blocks;
   const eyebrow = blocks[0]?.t === 'eyebrow' ? (blocks[0] as { text: string }).text : '';
@@ -289,6 +294,18 @@ export function LandingPage({ slug, crumb = 'Services' }: { slug: string; crumb?
                     <p className="mt-15">
                       Location: {site.address}. A non-refundable deposit reserves your time and is applied to your
                       service total.
+                    </p>
+                  </div>
+                )}
+
+                {prices.length > 0 && (
+                  <div className="content mb-45" id="prices">
+                    <h2>{serviceName} prices</h2>
+                    <p>{prices.map((g) => `${g.label}: ${rangeLabel(g)}`).join(' · ')}</p>
+                    <PriceGuideTable groups={prices} detailed />
+                    <p className="mt-15">
+                      Prices from the live booking calendar. <a href="/pricing">See all prices</a> or{' '}
+                      <a href="/retwist-calculator">plan your maintenance schedule</a>.
                     </p>
                   </div>
                 )}

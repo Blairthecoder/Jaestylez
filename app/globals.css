@@ -1447,3 +1447,155 @@ textarea.form-control,
   .footer-widget { margin-bottom: 28px; }
   .main-footer .footer-top { padding-top: 56px; padding-bottom: 20px; }
 }
+
+/* Mobile Call / Book bar (growth build). Hidden on tablet and up. */
+.qt-mobile-book {
+  display: none;
+}
+@media (max-width: 767px) {
+  .qt-mobile-book {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 110;
+    display: flex;
+    gap: 8px;
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+    background: #0d0d0d;
+    box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.25);
+    transform: translateY(110%);
+    transition: transform 0.25s ease;
+  }
+  .qt-mobile-book.is-visible {
+    transform: translateY(0);
+  }
+  .qt-mobile-book a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    border-radius: 6px;
+    font-weight: 500;
+    text-transform: uppercase;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+  }
+  .qt-mobile-book__call {
+    flex: 0 0 30%;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+  }
+  .qt-mobile-book__book {
+    flex: 1;
+    color: #0d0d0d;
+    background: #d69838;
+  }
+  .qt-cart-bar {
+    bottom: 76px;
+  }
+  body {
+    padding-bottom: 64px;
+  }
+}
+
+/* Short answer box on blog posts and tools. */
+.quick-answer {
+  border-left: 4px solid #d69838;
+  padding: 16px 20px;
+  background: #faf6ef;
+  color: #252525;
+}
+
+/* Interactive tools: retwist calculator, loc quiz, reminders. */
+.qt-tool {
+  padding: 30px;
+  border: 1px solid #e8e8e8;
+  border-radius: 8px;
+  background: #fff;
+  color: #252525;
+}
+.qt-tool fieldset {
+  margin-bottom: 24px;
+}
+.qt-tool legend {
+  font-size: 18px;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+.qt-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+}
+.qt-choice {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  cursor: pointer;
+  margin: 0;
+}
+.qt-choice:has(input:checked) {
+  border-color: #d69838;
+  background: #faf6ef;
+}
+.qt-choice input {
+  margin-top: 4px;
+}
+.qt-schedule {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0;
+}
+.qt-schedule li {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+}
+.qt-result {
+  margin-top: 24px;
+  padding: 24px;
+  border-radius: 8px;
+  background: #faf6ef;
+}
+.qt-price-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  color: #252525;
+}
+.qt-price-table th,
+.qt-price-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #eee;
+  text-align: left;
+  vertical-align: top;
+}
+.qt-price-table td:nth-child(2) {
+  white-space: nowrap;
+}
+.qt-price-table th {
+  background: #0d0d0d;
+  color: #fff;
+  font-weight: 500;
+}
+@media (max-width: 575px) {
+  .qt-tool {
+    padding: 20px 16px;
+  }
+  .qt-price-table th,
+  .qt-price-table td {
+    padding: 10px 8px;
+    font-size: 15px;
+  }
+  .qt-price-table .qt-col-opt {
+    display: none;
+  }
+}
