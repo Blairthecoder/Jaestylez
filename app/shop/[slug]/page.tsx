@@ -4,6 +4,8 @@ import { SiteShell } from '@/app/site-shell';
 import { ProductDetail } from '@/app/components/product-detail';
 import { getProduct, getProducts } from '@/app/lib/wix-products-server';
 import { breadcrumbSchema, canonicalPath, pageMeta, siteUrl } from '@/app/lib/seo';
+import { ProductPairing } from '@/app/components/product-pairing';
+import { site, store } from '@/app/site-data';
 
 type Params = { slug: string };
 
@@ -15,16 +17,19 @@ export async function generateStaticParams() {
 // Search-friendly titles for products people already find us for (Search Console). Wix names stay as the on-page heading.
 const SEO: Record<string, { title: string; description: string }> = {
   'crown-control': {
-    title: 'Crown Control Water-Based Styling Gel for Locs & Natural Hair',
-    description: 'Crown Control is a water-based styling gel for locs and natural hair from The Lox Box, made in Houston by Jae Stylez.',
+    title: 'Crown Control Gel for Locs | Water-Based Loc Gel | The Lox Box',
+    description:
+      'Crown Control water-based styling gel for locs and natural hair. Holds retwists and edges without flaking. Made in Houston by loctician Jae Stylez.',
   },
   'the-growth-tonic': {
-    title: 'Hair Growth Tonic & Scalp Oil for Locs | The Lox Box',
-    description: 'The Growth Tonic scalp and hair oil from The Lox Box, made in Houston for locs and natural hair care between appointments.',
+    title: 'The Growth Tonic: Hair Growth Scalp Oil for Locs | The Lox Box',
+    description:
+      'The Growth Tonic scalp oil for locs and natural hair. Use between retwists to keep your scalp healthy. Made in Houston by loctician Jae Stylez.',
   },
   'the-lox-box-package-deal': {
-    title: 'The Lox Box Loc Care Bundle | Hair Care Set for Locs',
-    description: 'The Lox Box package deal bundles loc and natural hair care products made in Houston by Jae Stylez.',
+    title: 'The Lox Box Loc Care Bundle | Loc Products Made in Houston',
+    description:
+      'The Lox Box bundle: the loc care products Jae Stylez uses in the salon, in one set. Keep your retwist fresh between visits. Made in Houston.',
   },
   'hair-whip-peppermint': {
     title: 'Peppermint Hair Whip for Locs & Natural Hair | The Lox Box',
@@ -80,6 +85,7 @@ export default async function Page({ params }: { params: Promise<Params> | Param
         image: images.length ? images : undefined,
         sku: product.sku || undefined,
         brand: { '@type': 'Brand', name: 'The Lox Box' },
+        category: 'Health & Beauty > Personal Care > Hair Care',
         url: `${siteUrl}${canonicalPath(`/shop/${slug}`)}`,
         ...(price !== undefined
           ? {
@@ -88,6 +94,7 @@ export default async function Page({ params }: { params: Promise<Params> | Param
                 price,
                 priceCurrency: product.price?.currency ?? 'USD',
                 availability: `https://schema.org/${inStock ? 'InStock' : 'OutOfStock'}`,
+                itemCondition: 'https://schema.org/NewCondition',
                 url: `${siteUrl}${canonicalPath(`/shop/${slug}`)}`,
                 seller: { '@id': `${siteUrl}/#business` },
               },
@@ -123,6 +130,21 @@ export default async function Page({ params }: { params: Promise<Params> | Param
         </div>
       </section>
       <ProductDetail initial={product} />
+      <section className="pb-100 rpb-70">
+        <div className="container">
+          <div className="quick-answer mb-40">
+            <p className="mb-0">
+              <strong>Made for locs between appointments.</strong> Use it to keep roots neat and your scalp healthy until
+              your next retwist.{' '}
+              {store.localPickup
+                ? `Choose pickup at checkout and grab it at your next appointment at ${site.address}.`
+                : 'Questions about which product fits your hair? Ask Jae at your next appointment.'}{' '}
+              <a href="/retwist-calculator">When is my next retwist?</a>
+            </p>
+          </div>
+          <ProductPairing title="Pairs well with" intro="Other loc care products from The Lox Box." exclude={slug} className="" />
+        </div>
+      </section>
     </SiteShell>
   );
 }

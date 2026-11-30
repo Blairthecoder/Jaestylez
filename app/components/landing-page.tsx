@@ -11,6 +11,11 @@ import { breadcrumbSchema, faqSchema, pageMeta } from '@/app/lib/seo';
 import { LANDING_PRICE_GROUP, priceGroups, rangeLabel } from '@/app/lib/price-guide';
 import { getServices } from '@/app/lib/wix-server';
 import { PriceGuideTable } from '@/app/components/price-guide';
+import { ProductPairing } from '@/app/components/product-pairing';
+import { retwistOnly, retwistStyleOptions } from '@/app/content/top-services';
+
+// Loc service pages that show loc care products.
+const PRODUCT_PAGES = new Set(['loc-retwist-and-palm-roll', 'interlocking-loc-maintenance', 'starter-locs', 'instant-locs', 'micro-locs']);
 import landing from '@/app/content/landing-pages.json';
 
 type Block =
@@ -177,7 +182,11 @@ function buildGlance(blocks: Block[]) {
 export async function LandingPage({ slug, crumb = 'Services' }: { slug: string; crumb?: string }) {
   const page = pages[slug];
   const priceKeys = LANDING_PRICE_GROUP[slug] ?? [];
-  const prices = priceKeys.length ? priceGroups(await getServices()).filter((g) => priceKeys.includes(g.key)) : [];
+  const allServices = await getServices();
+  const prices = priceKeys.length ? priceGroups(allServices).filter((g) => priceKeys.includes(g.key)) : [];
+  // Retwist page: most clients book "Retwist Only"; show the style add-ons next to it.
+  const plainRetwist = slug === 'loc-retwist-and-palm-roll' ? retwistOnly(allServices) : undefined;
+  const styleOptions = plainRetwist ? retwistStyleOptions(allServices).slice(0, 6) : [];
   const meta = landingMeta[slug];
   const blocks = page.blocks;
   const eyebrow = blocks[0]?.t === 'eyebrow' ? (blocks[0] as { text: string }).text : '';
@@ -309,6 +318,36 @@ export async function LandingPage({ slug, crumb = 'Services' }: { slug: string; 
                     </p>
                   </div>
                 )}
+
+                {plainRetwist && styleOptions.length > 0 && (
+                  <div className="content mb-45" id="retwist-styles">
+                    <h2>Add a style to your retwist</h2>
+                    <p>
+                      Most clients book a Retwist Only ({plainRetwist.price}). For a finished look that lasts until your
+                      next visit, pick a retwist with a style instead. Same appointment, shampoo and retwist included.
+                    </p>
+                    <div className="qt-style-grid">
+                      {styleOptions.map((s) => (
+                        <a key={s.id} className="qt-style-option" href={s.bookingUrl} data-track="book_click">
+                          <span className="qt-style-option__name">{s.name}</span>
+                          <span className="qt-style-option__meta">
+                            {s.price}
+                            {s.duration ? ` · ${s.duration}` : ''}
+                          </span>
+                        </a>
+                      ))}
+                    </div>
+                    <p className="mt-15">
+                      See these styles finished in the <a href="/hair-styles">gallery</a>. Just the retwist?{' '}
+                      <a href={plainRetwist.bookingUrl} data-track="book_click">
+                        Book Retwist Only
+                      </a>
+                      .
+                    </p>
+                  </div>
+                )}
+
+                {PRODUCT_PAGES.has(slug) && <ProductPairing />}
 
                 {main.map((section, i) => (
                   <div key={i} className="content mb-45">

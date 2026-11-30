@@ -43,6 +43,17 @@ export const site = {
  */
 export const newClientOffer: { headline: string; terms: string } | null = null;
 
+/**
+ * Store settings that depend on Wix setup (see docs/growth-runbook.md > Product sales).
+ * - localPickup: set true once "Pickup" is turned on in Wix Stores > Shipping & fulfillment.
+ * - kitSlug / kitName: set once the Retwist Aftercare Kit product exists in Wix Stores.
+ */
+export const store: { localPickup: boolean; kitSlug: string | null; kitName: string } = {
+  localPickup: false,
+  kitSlug: null,
+  kitName: 'Retwist Aftercare Kit',
+};
+
 export type NavItem = { label: string; href?: string; children?: NavItem[] };
 
 export const styleLinks: NavItem[] = [
@@ -54,6 +65,7 @@ export const styleLinks: NavItem[] = [
   { label: 'Interlocking Loc Maintenance', href: '/interlocking-loc-maintenance' },
   { label: 'Goddess Locs', href: '/goddess-locs' },
   { label: 'Microloc Extensions', href: '/micro-locs' },
+  { label: "Men's Locs", href: '/mens-locs' },
 ];
 
 export const nav: NavItem[] = [
@@ -86,4 +98,7 @@ export const nav: NavItem[] = [
   { label: 'Blog', href: '/blog' },
 ];
 
-export const footerServices: NavItem[] = styleLinks.slice(0, 6);
+// Footer order follows booking volume: retwists first, then men's locs and microlocs.
+export const footerServices: NavItem[] = ['/loc-retwist-and-palm-roll', '/mens-locs', '/micro-locs', '/instant-locs', '/starter-locs', '/two-strand-twists']
+  .map((href) => styleLinks.find((l) => l.href === href))
+  .filter((l): l is NavItem => !!l);

@@ -12,6 +12,9 @@ import { galleryPhotos, photoMd, photoUrl, photos } from '@/app/content/photos';
 import { about, faqs, hero } from '@/app/content/home';
 import { site } from '@/app/site-data';
 import { getBlog } from '@/app/lib/wix-blog-server';
+import { getServices } from '@/app/lib/wix-server';
+import { MostBooked } from '@/app/components/most-booked';
+import { retwistOnly } from '@/app/content/top-services';
 
 export const metadata: Metadata = pageMeta({
   title: 'Loctician in Stafford, TX | Locs, Twists & Silk Press | Jae Stylez',
@@ -26,7 +29,8 @@ const galleryLabel = (tags: string[]) => {
 };
 
 export default async function Page() {
-  const blog = await getBlog();
+  const [blog, services] = await Promise.all([getBlog(), getServices()]);
+  const retwist = retwistOnly(services);
   const blogSeed = { posts: blog.posts.map((p) => p.post), categories: blog.categories };
   return (
     <SiteShell header="one" footerClassName="pb-30">
@@ -44,8 +48,15 @@ export default async function Page() {
                 <p className="wow fadeInUp delay-0-4s">
                   {hero.tagline} Serving Stafford, Sugar Land, Missouri City, Richmond, and Greater Houston.
                 </p>{' '}
-                <a href="/services#book" className="theme-btn wow fadeInUp delay-0-6s">
-                  book online <i className="far fa-long-arrow-right"></i>
+                <a
+                  href={retwist?.bookingUrl ?? '/loc-retwist-and-palm-roll'}
+                  className="theme-btn wow fadeInUp delay-0-6s"
+                  data-track="book_click"
+                >
+                  book a retwist <i className="far fa-long-arrow-right"></i>
+                </a>{' '}
+                <a href="/services#book" className="theme-btn style-four wow fadeInUp delay-0-6s">
+                  all services
                 </a>
               </div>
             </div>
@@ -53,6 +64,8 @@ export default async function Page() {
         </div>
         <div className="hero-bg-shapes"></div>
       </section>
+
+      <MostBooked services={services} />
 
       <section className="what-we-do-area pb-130 rpb-100">
         <div className="container">

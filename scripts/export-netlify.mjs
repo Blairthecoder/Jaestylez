@@ -34,6 +34,7 @@ const routes = [
   '/retwist-calculator',
   '/loc-quiz',
   '/new-clients',
+  '/mens-locs',
 ];
 
 // One static page per bookable service, straight from Wix Bookings.

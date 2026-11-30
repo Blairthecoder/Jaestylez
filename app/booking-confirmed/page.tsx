@@ -4,6 +4,7 @@ import { PageBanner } from '@/app/components/sections';
 import { TrackOnMount } from '@/app/components/analytics';
 import { RetwistCalculator } from '@/app/components/retwist-tools';
 import { site } from '@/app/site-data';
+import { ProductPairing } from '@/app/components/product-pairing';
 
 export const metadata: Metadata = {
   title: 'Booking Received',
@@ -60,6 +61,11 @@ export default function Page() {
                 it to your calendar, or ask Jae to remind you.
               </p>
               <RetwistCalculator />
+              <ProductPairing
+                title="Keep it fresh until your next visit"
+                intro="The products Jae used in the chair today, made in Houston."
+                className="mt-60"
+              />
             </div>
           </div>
         </div>

@@ -14,6 +14,8 @@ import { about } from '@/app/content/home';
 import { photoMd, photos } from '@/app/content/photos';
 import { site } from '@/app/site-data';
 import { getBlog } from '@/app/lib/wix-blog-server';
+import { getServices } from '@/app/lib/wix-server';
+import { MostBooked } from '@/app/components/most-booked';
 
 export const metadata: Metadata = pageMeta({
   title: 'Book a Loctician in Stafford, TX | Jae Stylez',
@@ -23,7 +25,7 @@ export const metadata: Metadata = pageMeta({
 });
 
 export default async function Page() {
-  const blog = await getBlog();
+  const [blog, services] = await Promise.all([getBlog(), getServices()]);
   return (
     <SiteShell header="three" footerClassName="mt-80">
       <PageBanner title="Services" crumbs={[{ label: 'Services' }]} />
@@ -98,6 +100,12 @@ export default async function Page() {
         </div>
       </section>
 
+      <MostBooked
+        services={services}
+        title="Most booked"
+        intro="The services clients book most. Tap one to go straight to open times, or browse the full menu below."
+        className="pt-100 rpt-80 pb-40"
+      />
       <BookingServices />
 
       <section className="faq-area booking-guidance pt-120 rpt-90 pb-100 rpb-70">

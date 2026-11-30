@@ -25,6 +25,13 @@ type Def = {
 
 const DEFS: Def[] = [
   {
+    key: 'mens',
+    label: "Men's Locs & Braids",
+    question: "How much are men's loc styles?",
+    href: '/mens-locs',
+    match: /\bman\b|\bmen\b|men's|man bund|man bun/i,
+  },
+  {
     key: 'retwist',
     label: 'Loc Retwist & Palm Roll',
     question: 'How much is a loc retwist?',
@@ -176,6 +183,7 @@ export function priceFaqs(groups: PriceGroup[]): { q: string; a: string }[] {
 
 /** Which price group a landing page should show. */
 export const LANDING_PRICE_GROUP: Record<string, string[]> = {
+  'mens-locs': ['mens'],
   'loc-retwist-and-palm-roll': ['retwist'],
   'interlocking-loc-maintenance': ['interlock'],
   'starter-locs': ['starter'],

@@ -5,6 +5,7 @@ import { Faq } from '@/app/components/landing-client';
 import { RetwistCalculator } from '@/app/components/retwist-tools';
 import { breadcrumbSchema, faqSchema, pageMeta, siteUrl } from '@/app/lib/seo';
 import { locMethods } from '@/app/content/loc-methods';
+import { ProductPairing } from '@/app/components/product-pairing';
 
 // Targets the "how often to retwist locs" cluster (3,000+ monthly impressions) with a tool, and feeds the reminder list.
 export const metadata: Metadata = pageMeta({
@@ -74,6 +75,7 @@ export default function Page() {
                 </a>
                 .
               </p>
+              <ProductPairing className="mt-50" />
               <h2 className="mt-50 mb-10">Maintenance by method</h2>
               <Faq items={faqs} initialOpen={null} />
             </div>

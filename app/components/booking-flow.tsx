@@ -11,6 +11,7 @@ import {
   type TimeSlot,
 } from '@/app/lib/wix-availability';
 import { site } from '@/app/site-data';
+import { retwistStyleOptions } from '@/app/content/top-services';
 
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -51,6 +52,11 @@ export function BookingFlow() {
   useEffect(() => setSlug(new URLSearchParams(window.location.search).get('service')), []);
 
   const service = services.find((s) => s.slug === slug);
+  // "Retwist Only" is the most-booked service; offer the style add-ons right in the summary.
+  const styleUpsell = useMemo(
+    () => (service && /^retwist only/i.test(service.name) ? retwistStyleOptions(services).slice(0, 3) : []),
+    [service, services],
+  );
   const categories = useMemo(() => [...new Set(services.map((s) => s.category))], [services]);
 
   useEffect(() => {
@@ -324,6 +330,21 @@ export function BookingFlow() {
                   <p className="qt-summary-error" role="alert">
                     Checkout could not open. Please try again or call {site.phone}.
                   </p>
+                )}
+                {styleUpsell.length > 0 && (
+                  <div className="qt-upsell" role="note">
+                    <strong>Want a finished style?</strong>
+                    <p>Switch to a retwist with a style. Same visit, shampoo and retwist included.</p>
+                    <ul>
+                      {styleUpsell.map((s) => (
+                        <li key={s.id}>
+                          <a href={s.bookingUrl} data-track="upsell_click">
+                            {s.name} <span>{s.price}</span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 )}
                 <p className="qt-summary-note">
                   Next you enter your details and pay the deposit on Wix&apos;s secure checkout. Your time is not

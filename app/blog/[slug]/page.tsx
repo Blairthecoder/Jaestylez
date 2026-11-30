@@ -7,6 +7,7 @@ import { ReviewCards } from '@/app/components/reviews-ui';
 import { relatedFor } from '@/app/content/blog-related';
 import { getBlogSeo } from '@/app/content/blog-seo';
 import { Faq } from '@/app/components/landing-client';
+import { ProductPairing } from '@/app/components/product-pairing';
 import { reviewsFor } from '@/app/content/reviews';
 import { getBlog, getPost } from '@/app/lib/wix-blog-server';
 import {
@@ -145,6 +146,13 @@ export default async function Page({
                   </div>
                 )}
                 <div className="blog-body">{renderNodes(nodes)}</div>
+                {/loc|retwist|palm-roll|interlock|humidity/.test(post.slug) && (
+                  <ProductPairing
+                    title="What Jae uses between retwists"
+                    intro="Loc care products from The Lox Box, made in Houston and used in the salon."
+                    compact
+                  />
+                )}
                 {seo && seo.faqs.length > 0 && (
                   <div className="mt-40">
                     <h2 className="h4">Frequently asked questions</h2>
