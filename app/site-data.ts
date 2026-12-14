@@ -58,7 +58,13 @@ export const styleLinks: NavItem[] = [
 
 export const nav: NavItem[] = [
   { label: 'Home', href: '/' },
-  { label: 'About', href: '/about' },
+  {
+    label: 'About',
+    children: [
+      { label: 'Meet Jae', href: '/about' },
+      { label: 'Salon Transformation', href: '/salon-transformation' },
+    ],
+  },
   { label: 'Hair Styles', href: '/hair-styles' },
   {
     label: 'Services',

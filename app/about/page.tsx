@@ -148,6 +148,19 @@ export default function Page() {
         </div>
       </section>
 
+      <section className="about-studio pb-100 rpb-70">
+        <div className="container text-center">
+          <div className="section-title mb-30">
+            <h2 className="title">See the studio</h2>
+            <p>Watch the before and after of the Jae Stylez suite in Stafford.</p>
+            <span className="sub-title">salon</span>
+          </div>
+          <a href="/salon-transformation" className="theme-btn">
+            salon transformation <i className="far fa-long-arrow-right"></i>
+          </a>
+        </div>
+      </section>
+
       <section className="cta-video-area pt-130 rpt-100 rel z-2">
         <div className="container">
           <div className="row">
