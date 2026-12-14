@@ -210,6 +210,39 @@ export default async function Page() {
         </div>
       </section>
 
+      <section className="salon-teaser pt-120 rpt-90 pb-100 rpb-70">
+        <div className="container">
+          <div className="row align-items-center justify-content-center">
+            <div className="col-lg-5 col-md-7">
+              <video
+                controls
+                playsInline
+                muted
+                preload="none"
+                poster="/videos/salon/salon-after.jpg"
+                aria-label="Walkthrough of the finished Jae Stylez studio in Stafford, TX"
+                style={{ width: '100%', aspectRatio: '9 / 16', objectFit: 'cover', background: '#000', maxHeight: 560 }}
+              >
+                <source src="/videos/salon/salon-after.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div className="col-lg-6 offset-lg-1 mt-40">
+              <div className="section-title mb-30">
+                <h2 className="title">Our studio, transformed</h2>
+                <p>
+                  See the before and after of the Jae Stylez suite on Murphy Rd: new accent wall, backlit mirror and
+                  lounge seating, built for long loc appointments.
+                </p>
+                <span className="sub-title">the salon</span>
+              </div>
+              <a href="/salon-transformation" className="theme-btn">
+                watch the transformation <i className="far fa-long-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="contact-area rel z-1">
         <div className="container">
           <div className="row justify-content-center">
