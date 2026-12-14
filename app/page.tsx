@@ -210,10 +210,10 @@ export default async function Page() {
         </div>
       </section>
 
-      <section className="salon-teaser pt-120 rpt-90 pb-100 rpb-70">
+      <section className="salon-teaser rel z-2 pt-100 rpt-70 pb-120 rpb-90" style={{ background: '#fff' }}>
         <div className="container">
           <div className="row align-items-center justify-content-center">
-            <div className="col-lg-5 col-md-7">
+            <div className="col-lg-4 col-md-6 col-sm-8">
               <video
                 controls
                 playsInline
@@ -221,19 +221,21 @@ export default async function Page() {
                 preload="none"
                 poster="/videos/salon/salon-after.jpg"
                 aria-label="Walkthrough of the finished Jae Stylez studio in Stafford, TX"
-                style={{ width: '100%', aspectRatio: '9 / 16', objectFit: 'cover', background: '#000', maxHeight: 560 }}
+                style={{ display: 'block', width: '100%', aspectRatio: '9 / 16', objectFit: 'cover', background: '#000', maxHeight: 520, margin: '0 auto' }}
               >
                 <source src="/videos/salon/salon-after.mp4" type="video/mp4" />
               </video>
             </div>
-            <div className="col-lg-6 offset-lg-1 mt-40">
+            <div className="col-lg-6 offset-lg-1 mt-50">
               <div className="section-title mb-30">
+                <span className="sub-title-text" style={{ display: 'block', marginBottom: 10, color: '#d6a354', fontWeight: 700, letterSpacing: 2, textTransform: 'uppercase', fontSize: 14 }}>
+                  the salon
+                </span>
                 <h2 className="title">Our studio, transformed</h2>
                 <p>
                   See the before and after of the Jae Stylez suite on Murphy Rd: new accent wall, backlit mirror and
                   lounge seating, built for long loc appointments.
                 </p>
-                <span className="sub-title">the salon</span>
               </div>
               <a href="/salon-transformation" className="theme-btn">
                 watch the transformation <i className="far fa-long-arrow-right"></i>
