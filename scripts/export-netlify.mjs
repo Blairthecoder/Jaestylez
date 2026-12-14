@@ -11,6 +11,7 @@ const origin = process.env.NEXT_PUBLIC_SITE_URL || 'https://iamjaestylez.com';
 const routes = [
   '/',
   '/about',
+  '/salon-transformation',
   '/hair-styles',
   '/services',
   '/pricing',
